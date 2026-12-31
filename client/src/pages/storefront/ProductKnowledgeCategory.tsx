@@ -6,7 +6,7 @@ import { productsAPI } from '../../services/api';
 import { Product } from '../../types';
 import ProductCard from '../../components/product/ProductCard';
 
-type Slug = 'palm-sap-wine' | 'palm-gin' | 'sunset-cocktails' | 'merchandise';
+type Slug = 'palm-sap-wine' | 'palm-gin' | 'sunset-cocktails' | 'fruit-wine' | 'merchandise';
 
 // Maps the Product Knowledge categories to the actual DB category slugs that
 // should be surfaced for each.
@@ -34,6 +34,13 @@ const CATEGORY_CONFIG: Record<Slug, {
     introKey: 'knowledge.cocktailsIntro',
     productCategorySlugs: ['cocktails'],
     image: '/images/products/pineapple-sunset.jpg',
+  },
+  'fruit-wine': {
+    titleKey: 'knowledge.fruitWineTitle',
+    introKey: 'knowledge.fruitWineIntro',
+    productCategorySlugs: ['fruit-wine'],
+    image: '/images/products/pineapple-sunset.jpg',
+    comingSoonKey: 'knowledge.fruitWineComingSoon',
   },
   'merchandise': {
     titleKey: 'knowledge.merchTitle',

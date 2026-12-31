@@ -8,7 +8,7 @@ import { useLocale } from '../../context/LocaleContext';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 import ProductCard from '../../components/product/ProductCard';
-import { PRODUCT_NUTRITION, knowledgeSlugForCategory } from '../../data/nutrition';
+import { knowledgeSlugForCategory } from '../../data/knowledge';
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -88,7 +88,7 @@ export default function ProductDetail() {
 
   const isOutOfStock = product.stock <= 0;
   const hasDiscount = product.compareAtUSD && product.compareAtUSD > product.price;
-  const nutrition = product.slug ? PRODUCT_NUTRITION[product.slug] : undefined;
+  const flOz = product.volumeMl ? Math.round(product.volumeMl / 29.5735 * 10) / 10 : null;
   const knowledgeSlug = knowledgeSlugForCategory(product.category?.slug);
 
   return (
@@ -176,7 +176,7 @@ export default function ProductDetail() {
               {product.volumeMl && (
                 <div className="flex-1 text-center px-2">
                   <p className="text-xs uppercase tracking-wider text-gray-400 mb-1">{t('products.volume')}</p>
-                  <p className="font-semibold text-gray-900">{product.volumeMl} ml</p>
+                  <p className="font-semibold text-gray-900">{flOz} fl oz · {product.volumeMl} ml</p>
                 </div>
               )}
               <div className="flex-1 text-center px-2">
@@ -192,7 +192,7 @@ export default function ProductDetail() {
               <span className="text-red-600 font-medium">{t('products.outOfStock')}</span>
             ) : (
               <span className="text-accent-600 font-medium flex items-center gap-1">
-                <Check size={16} /> {t('products.inStock')} ({product.stock} available)
+                <Check size={16} /> {t('products.inStock')}
               </span>
             )}
           </div>
@@ -267,39 +267,6 @@ export default function ProductDetail() {
               </div>
             ))}
           </div>
-        </section>
-      )}
-
-      {/* Nutritional overview */}
-      {nutrition && (
-        <section className="mt-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2 font-[family-name:var(--font-heading)]">
-            {t('knowledge.nutritionTitle')}
-          </h2>
-          <p className="text-sm text-gray-500 mb-6">
-            {t('knowledge.servingSize')}: {nutrition.servingSizeMl} ml
-            {product.abv ? ` · ${t('knowledge.alcoholContent')}: ${product.abv}% ABV` : ''}
-          </p>
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-gray-100">
-              {[
-                { label: t('knowledge.calories'), value: `${nutrition.caloriesKcal} kcal` },
-                { label: t('knowledge.carbs'), value: `${nutrition.carbsG} g` },
-                { label: t('knowledge.sugar'), value: `${nutrition.sugarG} g` },
-                { label: t('knowledge.fiber'), value: `${nutrition.fiberG} g`, show: nutrition.fiberG != null },
-                { label: t('knowledge.protein'), value: `${nutrition.proteinG} g` },
-                { label: t('knowledge.fat'), value: `${nutrition.fatG} g` },
-                { label: t('knowledge.sodium'), value: `${nutrition.sodiumMg} mg` },
-                { label: t('knowledge.potassium'), value: `${nutrition.potassiumMg} mg`, show: nutrition.potassiumMg != null },
-              ].filter(i => i.show !== false).map(({ label, value }) => (
-                <div key={label} className="bg-white p-4 text-center">
-                  <p className="text-xs uppercase tracking-wider text-gray-400 mb-1">{label}</p>
-                  <p className="font-semibold text-gray-900">{value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <p className="text-xs text-gray-400 mt-3">{t('knowledge.nutritionNote')}</p>
         </section>
       )}
 

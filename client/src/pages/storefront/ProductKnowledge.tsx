@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Wine, Flame, Sunset, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Wine, Flame, Sunset, Grape, ShoppingBag } from 'lucide-react';
 
 const CATEGORIES = [
   {
@@ -22,6 +22,13 @@ const CATEGORIES = [
     icon: Sunset,
     titleKey: 'knowledge.cocktailsTitle',
     textKey: 'knowledge.cocktailsIntro',
+    image: '/images/products/pineapple-sunset.jpg',
+  },
+  {
+    slug: 'fruit-wine',
+    icon: Grape,
+    titleKey: 'knowledge.fruitWineTitle',
+    textKey: 'knowledge.fruitWineIntro',
     image: '/images/products/pineapple-sunset.jpg',
   },
   {

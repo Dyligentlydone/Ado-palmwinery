@@ -6,7 +6,7 @@ import { productsAPI } from '../../services/api';
 import { Product, Category } from '../../types';
 import ProductCard from '../../components/product/ProductCard';
 import SunsetIntro from '../../components/intro/SunsetIntro';
-import { knowledgeSlugForCategory } from '../../data/nutrition';
+import { knowledgeSlugForCategory } from '../../data/knowledge';
 
 export default function Home() {
   const { t } = useTranslation();
