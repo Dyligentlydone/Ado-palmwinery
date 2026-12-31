@@ -319,7 +319,7 @@ async function main() {
         priceEUR: 2.30,
         priceGBP: 2.00,
         priceCRC: 1250,
-        images: ['/images/products/gin.jpg'],
+        images: [],
         categoryId: categories[1].id,
         sku: 'EF-GIN-50',
         stock: 100,
