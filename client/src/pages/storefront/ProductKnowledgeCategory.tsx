@@ -39,8 +39,7 @@ const CATEGORY_CONFIG: Record<Slug, {
     titleKey: 'knowledge.fruitWineTitle',
     introKey: 'knowledge.fruitWineIntro',
     productCategorySlugs: ['fruit-wine'],
-    image: '/images/products/pineapple-sunset.jpg',
-    comingSoonKey: 'knowledge.fruitWineComingSoon',
+    image: '/images/products/pineapple-fruit-wine.jpg',
   },
   'merchandise': {
     titleKey: 'knowledge.merchTitle',

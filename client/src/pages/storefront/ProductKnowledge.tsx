@@ -29,7 +29,7 @@ const CATEGORIES = [
     icon: Grape,
     titleKey: 'knowledge.fruitWineTitle',
     textKey: 'knowledge.fruitWineIntro',
-    image: '/images/products/pineapple-sunset.jpg',
+    image: '/images/products/pineapple-fruit-wine.jpg',
   },
   {
     slug: 'merchandise',
